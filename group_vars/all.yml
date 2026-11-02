@@ -56,9 +56,6 @@ elodin_blocklists:
   - name: oisd-big
     url: https://big.oisd.nl
     format: adblock
-  - name: urlhaus
-    url: https://urlhaus.abuse.ch/downloads/hostfile/
-    format: hosts
   - name: 1hosts-lite
     url: https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/hosts.txt
     format: hosts
