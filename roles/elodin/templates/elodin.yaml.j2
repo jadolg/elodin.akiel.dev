@@ -7,7 +7,7 @@ log:
 
 server:
   # The table, and one client's share of it. 1,024 connections, each a fiber
-  # (about 72 KB held with its TLS session, so ~74 MB with the table full) and
+  # (about 39 KB held with its TLS session, so ~40 MB with the table full) and
   # a descriptor, inside the packaged unit's LimitNOFILE=65536 and sized for
   # this box's 1 GB rather than for examples/public.yaml's 2,048.
   #
@@ -31,12 +31,19 @@ server:
   # are bound; there is nothing to name here.
   user: ""
   group: ""
+  # Reads confined to the files this config names, plus a syscall allowlist.
+  # The unit's SystemCallFilter already admits landlock and seccomp for it.
+  sandbox: strict
 
   allow_from: []
 
   # Public resolver: bound per source prefix so one stranger holding idle
   # TCP/DoT/DoH connections can't fill the whole connection table.
   max_connections_per_prefix: 24
+
+  # The exact build tells a stranger which published fixes this box lacks:
+  # refuse version.bind and friends, and send no Server field on DoH.
+  identity: off
 
   max_udp_response: 1232
 
