@@ -58,7 +58,7 @@
 - name: Let lego bind :80 without running as root
   community.general.capabilities:
     path: "{{ lego_bin_dir }}/lego"
-    capability: cap_net_bind_service+ep
+    capability: cap_net_bind_service=ep
     state: present
 
 - name: Install the ACME HTTP-01 firewall helper
@@ -135,7 +135,17 @@
 # exactly the command lego-renew.service runs daily. --deploy-hook only
 # fires when a certificate was actually created or renewed, which is what
 # sets its permissions for elodin below.
+- name: Check whether the certificate is missing or due for renewal
+  ansible.builtin.command: >-
+    openssl x509 -noout -checkend {{ lego_renew_days * 86400 }}
+    -in {{ elodin_cert_dir }}/{{ elodin_domain }}.crt
+  register: lego_cert_check
+  check_mode: false
+  changed_when: false
+  failed_when: false
+
 - name: Obtain or renew the certificate (opens :80 only while lego needs it)
+  when: lego_cert_check.rc != 0
   block:
     - name: Open :80 for a possible HTTP-01 challenge
       ansible.builtin.command: /usr/local/sbin/elodin-acme-fw.sh open
