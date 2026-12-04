@@ -2,3 +2,8 @@
 # Grants read access to {{ elodin_cert_dir }}, without which the DoT
 # listener can't read its own certificate/key (see roles/lego).
 SupplementaryGroups={{ lego_cert_group }}
+# Stopgap for jadolg/elodin#840: a stop waits on busy DoT/DoH clients until
+# they go idle, which can hold the resolver down for the full default 90s.
+# client_timeout (10s) plus a little; whatever is still open is killed and
+# its clients reconnect to the new process.
+TimeoutStopSec=12s
