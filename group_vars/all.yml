@@ -51,7 +51,7 @@ elodin_blocklists:
     url: https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt
     format: adblock
   - name: hagezi-pro
-    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt
+    url: https://hagezi-mirror.dnsbunker.org/adblock/pro.txt
     format: adblock
   - name: oisd-big
     url: https://big.oisd.nl
@@ -66,10 +66,10 @@ elodin_blocklists:
     url: https://raw.githubusercontent.com/hoshsadiq/adblock-nocoin-list/master/hosts.txt
     format: hosts
   - name: hagezi-tif-mini
-    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.mini.txt
+    url: https://hagezi-mirror.dnsbunker.org/adblock/tif.mini.txt
     format: adblock
   - name: hagezi-doh
-    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/doh.txt
+    url: https://hagezi-mirror.dnsbunker.org/adblock/doh.txt
     format: adblock
   - name: shadow-blocker-session-replay
     url: https://raw.githubusercontent.com/CorleoneSalute/SHADOW-BLOCKER-BLOCKLIST/refs/heads/main/dist/basic/hosts/Session-Replay-Heatmap.txt
